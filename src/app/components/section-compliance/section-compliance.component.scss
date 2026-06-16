@@ -1,0 +1,71 @@
+.panel {
+  background: #0f1d31;
+  border: 1px solid #1f3552;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.panel-header span {
+  color: #9fb3c8;
+  font-size: 13px;
+}
+
+.section-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.section-info strong {
+  display: block;
+  color: #f8fafc;
+}
+
+.section-info small {
+  color: #9fb3c8;
+}
+
+.progress-area span {
+  display: block;
+  margin-bottom: 6px;
+  text-align: right;
+  color: #bae6fd;
+  font-size: 13px;
+}
+
+.progress-bar {
+  height: 9px;
+  background: #172a44;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #38bdf8;
+  border-radius: 999px;
+}
+
+.chart-box {
+  height: 260px;
+  margin-bottom: 20px;
+}

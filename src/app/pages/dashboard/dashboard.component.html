@@ -1,0 +1,76 @@
+<div class="dashboard-page">
+  <header class="dashboard-header">
+  <div>
+    <p class="eyebrow">Frameworks › CIS 1.0.0 Azure Web Architecture</p>
+    <h1>Posture and Compliance</h1>
+    <p class="subtitle">
+      Compliance posture, affected assets, failed requirements and remediation tracking.
+    </p>
+  </div>
+
+  <div class="status-pill">
+    Cloud provider: Azure · Region: Switzerland North
+  </div>
+</header>
+
+<section class="filter-bar">
+  <button class="filter-chip">
+    <span>Cloud provider</span>
+    Azure
+    <b>×</b>
+  </button>
+
+  <button class="filter-chip">
+    <span>Account name</span>
+    pfe-azure-student-lab
+    <b>×</b>
+  </button>
+
+  <button class="filter-chip">
+    <span>Region</span>
+    Switzerland North
+    <b>×</b>
+  </button>
+
+  <button class="filter-chip">
+    <span>Framework</span>
+    CIS 1.0.0 Azure Web Architecture
+    <b>×</b>
+  </button>
+
+  <button class="filter-chip">
+    <span>Status</span>
+    Passed / Failed / Not assessed
+    <b>×</b>
+  </button>
+
+  <button class="add-filter-btn">
+    + Add/remove filters
+  </button>
+
+  <button class="clear-btn">
+    Clear all
+  </button>
+</section>
+
+  @if (loading) {
+    <div class="state-card">Loading dashboard data...</div>
+  }
+
+  @if (errorMessage) {
+    <div class="state-card error">{{ errorMessage }}</div>
+  }
+
+  @if (!loading && !errorMessage) {
+    <app-kpi-cards [kpis]="kpis"></app-kpi-cards>
+
+    <section class="grid-two">
+      <app-section-compliance [sections]="sections"></app-section-compliance>
+      <app-assets-table [assets]="assets"></app-assets-table>
+    </section>
+
+    <app-remediation-actions [actions]="remediations"></app-remediation-actions>
+    
+    <app-failed-rules-table [rules]="failedRules"></app-failed-rules-table>
+  }
+</div>

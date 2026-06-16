@@ -1,0 +1,39 @@
+<section class="panel">
+  <div class="panel-header">
+    <h2>Assets compliance</h2>
+    <span>{{ assets.length }} assets</span>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Asset</th>
+          <th>Env</th>
+          <th>Exposure</th>
+          <th>Posture</th>
+          <th>Risk</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (asset of assets; track asset.assetId) {
+          <tr>
+            <td>
+              <strong>{{ asset.assetName }}</strong>
+              <small>{{ asset.hostname }}</small>
+            </td>
+            <td>{{ asset.environment }}</td>
+            <td>
+              <span class="badge" [class.exposed]="asset.internetExposed">
+                {{ asset.internetExposed ? 'Internet' : 'Internal' }}
+              </span>
+            </td>
+            <td>{{ asset.compliancePosture }}%</td>
+            <td>{{ asset.averageRiskScore }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

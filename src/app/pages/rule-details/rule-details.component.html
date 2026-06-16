@@ -1,0 +1,159 @@
+<div class="details-page">
+  <header class="topbar">
+    <a routerLink="/" class="back-link">← Back to dashboard</a>
+    <span class="product">Cloud Security · Posture and Compliance</span>
+  </header>
+
+  @if (loading) {
+    <div class="state-card">Loading rule details...</div>
+  }
+
+  @if (errorMessage) {
+    <div class="state-card error">{{ errorMessage }}</div>
+  }
+
+  @if (!loading && rule) {
+    <section class="hero-card">
+      <div>
+        <p class="eyebrow">{{ rule.sectionName }}</p>
+        <h1>{{ rule.ruleName }}</h1>
+        <p class="description">{{ rule.ruleDescription }}</p>
+      </div>
+
+      <div class="risk-box">
+        <span>Risk score</span>
+        <strong>{{ rule.riskScore }}</strong>
+        <small>{{ rule.priorityLevel }}</small>
+      </div>
+    </section>
+
+    <section class="tabs-layout">
+      <aside class="tabs">
+        <a href="#rule-details">Rule details</a>
+        <a href="#remediation">Remediation steps</a>
+        <a href="#asset">Assets compliance</a>
+      </aside>
+
+      <main class="content">
+        <section id="rule-details" class="panel">
+          <div class="panel-header">
+            <h2>Rule details</h2>
+            <span class="severity">{{ rule.ruleSeverity }}</span>
+          </div>
+
+          <div class="info-grid">
+            <div>
+              <span>Category</span>
+              <strong>{{ rule.ruleCategory }}</strong>
+            </div>
+
+            <div>
+              <span>Status</span>
+              <strong>{{ rule.ruleStatus }}</strong>
+            </div>
+
+            <div>
+              <span>Requirement result</span>
+              <strong>{{ rule.requirementResult }}</strong>
+            </div>
+
+            <div>
+              <span>Compliance posture</span>
+              <strong>{{ rule.compliancePosture }}</strong>
+            </div>
+
+            <div>
+              <span>Framework</span>
+              <strong>{{ rule.frameworkName }}</strong>
+            </div>
+
+            <div>
+              <span>Cloud provider</span>
+              <strong>{{ rule.cloudProvider }}</strong>
+            </div>
+
+            <div>
+              <span>Region</span>
+              <strong>{{ rule.region }}</strong>
+            </div>
+
+            <div>
+              <span>Last assessed</span>
+              <strong>{{ rule.lastAssessedAt }}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section id="remediation" class="panel">
+          <div class="panel-header">
+            <h2>Remediation steps</h2>
+            <span class="status">{{ rule.remediationStatus }}</span>
+          </div>
+
+          <p class="remediation">
+            {{ rule.remediationSteps }}
+          </p>
+        </section>
+
+        <section id="asset" class="panel">
+          <div class="panel-header">
+            <h2>Assets compliance</h2>
+            <span>{{ rule.assetName }}</span>
+          </div>
+
+          <div class="asset-card">
+            <div>
+              <span>Hostname</span>
+              <strong>{{ rule.hostname }}</strong>
+            </div>
+
+            <div>
+              <span>Environment</span>
+              <strong>{{ rule.environment }}</strong>
+            </div>
+
+            <div>
+              <span>Role</span>
+              <strong>{{ rule.role }}</strong>
+            </div>
+
+            <div>
+              <span>Public IP</span>
+              <strong>{{ rule.publicIp }}</strong>
+            </div>
+
+            <div>
+              <span>Private IP</span>
+              <strong>{{ rule.privateIp }}</strong>
+            </div>
+
+            <div>
+              <span>Exposure</span>
+              <strong>{{ rule.internetExposed ? 'Internet exposed' : 'Internal' }}</strong>
+            </div>
+
+            <div>
+              <span>Open ports</span>
+              <strong>{{ rule.openPorts }}</strong>
+            </div>
+
+            <div>
+              <span>Container</span>
+              <strong>{{ rule.dockerContainer }}</strong>
+            </div>
+
+            <div>
+              <span>Application</span>
+              <strong>{{ rule.application }}</strong>
+            </div>
+
+            <div>
+              <span>VNet / Subnet</span>
+              <strong>{{ rule.vnet }} / {{ rule.subnet }}</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+  }
+</div>

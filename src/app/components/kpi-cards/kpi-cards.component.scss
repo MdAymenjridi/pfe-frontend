@@ -1,0 +1,40 @@
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.kpi-card {
+  background: #0f1d31;
+  border: 1px solid #1f3552;
+  border-radius: 18px;
+  padding: 18px;
+  min-height: 120px;
+}
+
+.kpi-card span {
+  color: #9fb3c8;
+  font-size: 13px;
+}
+
+.kpi-card strong {
+  display: block;
+  margin: 12px 0 8px;
+  font-size: 34px;
+  color: #f8fafc;
+}
+
+.kpi-card small {
+  color: #7dd3fc;
+}
+
+.primary {
+  border-color: rgba(34, 211, 238, 0.5);
+  background: linear-gradient(135deg, rgba(8, 47, 73, 0.95), rgba(15, 29, 49, 0.95));
+}
+
+@media (max-width: 1200px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

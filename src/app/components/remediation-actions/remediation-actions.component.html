@@ -1,0 +1,32 @@
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2>Remediation action tracker</h2>
+      <p>Open and in-progress actions prioritized by risk score.</p>
+    </div>
+    <span>{{ actions.length }} active actions</span>
+  </div>
+
+  <div class="action-grid">
+    @for (action of actions; track action.reportId) {
+      <article class="action-card">
+        <div class="action-top">
+          <span class="priority">{{ action.priorityLevel }}</span>
+          <strong class="risk">{{ action.riskScore }}</strong>
+        </div>
+
+        <a class="rule-link" [routerLink]="['/rules', action.reportId]">
+          {{ action.ruleName }}
+        </a>
+
+        <p>{{ action.remediationSteps }}</p>
+
+        <div class="meta">
+          <span>{{ action.assetName }}</span>
+          <span>{{ action.environment }}</span>
+          <span>{{ action.remediationStatus }}</span>
+        </div>
+      </article>
+    }
+  </div>
+</section>

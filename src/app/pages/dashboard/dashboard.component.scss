@@ -1,0 +1,138 @@
+.dashboard-page {
+  min-height: 100vh;
+  background: #07111f;
+  color: #e5eefb;
+  padding: 32px;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: #38bdf8;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: #9fb3c8;
+}
+
+.status-pill {
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(14, 165, 233, 0.08);
+  color: #bae6fd;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.state-card {
+  background: #0f1d31;
+  border: 1px solid #1f3552;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.error {
+  color: #fecaca;
+  border-color: #7f1d1d;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+@media (max-width: 1100px) {
+  .grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+  }
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 26px;
+  padding: 14px;
+  background: rgba(15, 29, 49, 0.75);
+  border: 1px solid #1f3552;
+  border-radius: 16px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: #13243a;
+  color: #e5eefb;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  cursor: default;
+}
+
+.filter-chip span {
+  color: #7dd3fc;
+  font-size: 12px;
+}
+
+.filter-chip b {
+  color: #9fb3c8;
+  font-size: 14px;
+  margin-left: 2px;
+}
+
+.add-filter-btn,
+.clear-btn {
+  border: 1px solid #334155;
+  background: #0b1220;
+  color: #cfe8ff;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.add-filter-btn:hover,
+.clear-btn:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.clear-btn {
+  margin-left: auto;
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.25);
+  color: #fecaca;
+}
+
+@media (max-width: 900px) {
+  .clear-btn {
+    margin-left: 0;
+  }
+}

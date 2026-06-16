@@ -1,0 +1,33 @@
+@if (kpis) {
+  <section class="kpi-grid">
+    <article class="kpi-card primary">
+      <span>Compliance posture</span>
+      <strong>{{ kpis.globalCompliancePosture }}%</strong>
+      <small>{{ kpis.passedRequirements }}/{{ kpis.totalRequirements }} requirements passed</small>
+    </article>
+
+    <article class="kpi-card">
+      <span>Failed requirements</span>
+      <strong>{{ kpis.failedRequirements }}</strong>
+      <small>Require investigation</small>
+    </article>
+
+    <article class="kpi-card">
+      <span>Not assessed</span>
+      <strong>{{ kpis.notAssessedRequirements }}</strong>
+      <small>Pending evaluation</small>
+    </article>
+
+    <article class="kpi-card">
+      <span>Assets</span>
+      <strong>{{ kpis.totalAssets }}</strong>
+      <small>Cloud workloads monitored</small>
+    </article>
+
+    <article class="kpi-card">
+      <span>Average risk score</span>
+      <strong>{{ kpis.averageRiskScore }}</strong>
+      <small>Contextual posture risk</small>
+    </article>
+  </section>
+}

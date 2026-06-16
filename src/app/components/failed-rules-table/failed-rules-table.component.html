@@ -1,0 +1,81 @@
+<section class="panel failed-panel">
+  <div class="panel-header">
+    <div>
+      <h2>Failed requirements</h2>
+      <p>Prioritized rules requiring investigation or remediation.</p>
+    </div>
+    <span>{{ filteredRules.length }} / {{ rules.length }} failed</span>
+  </div>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Search rule, asset, hostname..."
+      [(ngModel)]="searchTerm"
+    />
+
+    <select [(ngModel)]="selectedSeverity">
+      <option>All</option>
+      <option>Critical</option>
+      <option>High</option>
+      <option>Medium</option>
+      <option>Low</option>
+    </select>
+
+    <select [(ngModel)]="selectedPriority">
+      <option>All</option>
+      <option>P1 - Immediate</option>
+      <option>P2 - High</option>
+      <option>P3 - Medium</option>
+      <option>P4 - Monitor</option>
+    </select>
+
+    <select [(ngModel)]="selectedStatus">
+      <option>All</option>
+      <option>Open</option>
+      <option>In Progress</option>
+      <option>Resolved</option>
+      <option>Verified</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Rule</th>
+          <th>Section</th>
+          <th>Severity</th>
+          <th>Asset</th>
+          <th>Risk</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (rule of filteredRules; track rule.reportId) {
+          <tr>
+            <td>
+              <a class="rule-link" [routerLink]="['/rules', rule.reportId]">
+                {{ rule.ruleName }}
+              </a>
+              <small>{{ rule.reportId }} · {{ rule.ruleId }}</small>
+            </td>
+            <td>{{ rule.sectionName }}</td>
+            <td>
+              <span class="severity">{{ rule.ruleSeverity }}</span>
+            </td>
+            <td>
+              <strong>{{ rule.assetName }}</strong>
+              <small>{{ rule.hostname }}</small>
+            </td>
+            <td>
+              <span class="risk">{{ rule.riskScore }}</span>
+            </td>
+            <td>{{ rule.remediationStatus }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+<section class="panel">
+  <div class="panel-header">
+    <h2>Compliance by section</h2>
+    <span>{{ sections.length }} sections</span>
+  </div>
+
+  <div class="chart-box">
+    <canvas #sectionChart></canvas>
+  </div>
+
+  <div class="section-list">
+    @for (section of sections; track section.sectionName) {
+      <div class="section-row">
+        <div class="section-info">
+          <strong>{{ section.sectionName }}</strong>
+          <small>
+            {{ section.passed }}/{{ section.totalRequirements }} requirements passed
+          </small>
+        </div>
+
+        <div class="progress-area">
+          <span>{{ section.compliancePosture }}%</span>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="section.compliancePosture"></div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
