@@ -1,0 +1,78 @@
+<section class="ai-insights-card">
+  <div class="ai-header">
+    <div>
+      <p class="eyebrow">AI preview</p>
+      <h2>AI Security Insights</h2>
+      <p>
+        Contextual analysis generated from compliance posture, failed requirements,
+        asset exposure and remediation priority.
+      </p>
+    </div>
+
+    <div class="ai-badge">
+      {{ postureLevel }}
+    </div>
+  </div>
+
+  <div class="insights-grid">
+    <article class="insight-item">
+      <span class="icon">◎</span>
+      <div>
+        <strong>Global posture</strong>
+        <p>
+          The current compliance posture is
+          <b>{{ kpis?.globalCompliancePosture ?? 0 }}%</b>,
+          based on {{ kpis?.totalRequirements ?? 0 }} assessed requirements.
+        </p>
+      </div>
+    </article>
+
+    <article class="insight-item">
+      <span class="icon warning">!</span>
+      <div>
+        <strong>Failed requirements</strong>
+        <p>
+          {{ kpis?.failedRequirements ?? 0 }} requirements require remediation,
+          including {{ criticalRules.length }} critical findings.
+        </p>
+      </div>
+    </article>
+
+    <article class="insight-item">
+      <span class="icon exposure">↗</span>
+      <div>
+        <strong>Exposure analysis</strong>
+        <p>
+          {{ internetExposedAssets.length }} assets are internet-exposed.
+          These assets should be reviewed first because they increase external attack surface.
+        </p>
+      </div>
+    </article>
+
+    <article class="insight-item">
+      <span class="icon priority">★</span>
+      <div>
+        <strong>Recommended priority</strong>
+        <p>
+          {{ mainRecommendation }}
+        </p>
+      </div>
+    </article>
+  </div>
+
+  @if (topRiskRule) {
+    <div class="top-risk">
+      <div>
+        <span>Highest detected risk</span>
+        <strong>{{ topRiskRule.ruleName }}</strong>
+        <small>
+          {{ topRiskRule.assetName }} · {{ topRiskRule.environment }} · {{ topRiskRule.priorityLevel }}
+        </small>
+      </div>
+
+      <div class="score">
+        {{ topRiskRule.riskScore }}
+      </div>
+    </div>
+  }
+</section>

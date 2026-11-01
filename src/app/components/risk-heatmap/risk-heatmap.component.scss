@@ -1,0 +1,143 @@
+.heatmap-card {
+  margin: 18px 0;
+  padding: 22px;
+  border-radius: 20px;
+  background: #0f1d31;
+  border: 1px solid #1f3552;
+}
+
+.heatmap-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #38bdf8;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+h2 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 22px;
+}
+
+.heatmap-header p {
+  margin: 8px 0 0;
+  color: #9fb3c8;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: flex-start;
+  justify-content: flex-end;
+}
+
+.legend-item {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.heatmap-table {
+  overflow-x: auto;
+}
+
+.heatmap-row {
+  min-width: 900px;
+  display: grid;
+  grid-template-columns: 260px repeat(5, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.header-row {
+  color: #7dd3fc;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.asset-col strong {
+  display: block;
+  color: #f8fafc;
+}
+
+.asset-col small {
+  display: block;
+  margin-top: 4px;
+  color: #9fb3c8;
+  font-size: 12px;
+}
+
+.category-col {
+  text-align: center;
+}
+
+.risk-cell {
+  min-height: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  border: 1px solid transparent;
+}
+
+.risk-cell strong {
+  font-size: 13px;
+}
+
+.risk-cell span {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.critical {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fecaca;
+  border-color: rgba(239, 68, 68, 0.42);
+}
+
+.high {
+  background: rgba(249, 115, 22, 0.17);
+  color: #fed7aa;
+  border-color: rgba(249, 115, 22, 0.42);
+}
+
+.medium {
+  background: rgba(234, 179, 8, 0.15);
+  color: #fde68a;
+  border-color: rgba(234, 179, 8, 0.38);
+}
+
+.low {
+  background: rgba(14, 165, 233, 0.14);
+  color: #bae6fd;
+  border-color: rgba(14, 165, 233, 0.34);
+}
+
+.clean {
+  background: rgba(34, 197, 94, 0.12);
+  color: #bbf7d0;
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+@media (max-width: 900px) {
+  .heatmap-header {
+    flex-direction: column;
+  }
+
+  .legend {
+    justify-content: flex-start;
+  }
+}

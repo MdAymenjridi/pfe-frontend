@@ -1,0 +1,153 @@
+<div class="alerts-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Security Operations</p>
+      <h1>Alerting Center</h1>
+      <p>
+        Automatically generated urgent security alerts sent by email when immediate remediation is required.
+      </p>
+    </div>
+
+    <button
+        type="button"
+        class="scan-btn"
+        [disabled]="loading"
+        (click)="loadAlerts()">
+        Refresh
+    </button>
+  </header>
+
+  @if (successMessage) {
+    <div class="state-card success">{{ successMessage }}</div>
+  }
+
+  @if (errorMessage) {
+    <div class="state-card error">{{ errorMessage }}</div>
+  }
+
+  <section class="kpi-row">
+    <article>
+      <span>Total alerts</span>
+      <strong>{{ totalAlerts }}</strong>
+    </article>
+
+    <article>
+      <span>New alerts</span>
+      <strong>{{ newAlerts }}</strong>
+    </article>
+
+    <article>
+      <span>Email sent</span>
+      <strong>{{ sentAlerts }}</strong>
+    </article>
+
+    <article>
+      <span>Acknowledged</span>
+      <strong>{{ acknowledgedAlerts }}</strong>
+    </article>
+  </section>
+
+  @if (loading) {
+    <div class="state-card">Loading alerts...</div>
+  }
+
+  @if (!loading) {
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Recent security alerts</h2>
+          <p>
+            Alerts generated from failed P1 compliance requirements requiring immediate action.
+          </p>
+        </div>
+
+        <span>{{ alerts.length }} alerts</span>
+      </div>
+
+      @if (alerts.length === 0) {
+        <div class="empty-state">
+          No alerts generated yet. Urgent alerts will appear here automatically when P1 remediation items are detected.
+        </div>
+      }
+
+      @if (alerts.length > 0) {
+        <div class="alerts-table">
+          <div class="table-head">
+            <span>Alert</span>
+            <span>Asset</span>
+            <span>Risk</span>
+            <span>Notification</span>
+            <span>Status</span>
+            <span>Action</span>
+          </div>
+
+          @for (alert of alerts; track alert.id) {
+            <div class="table-row">
+              <div>
+                <strong>{{ alert.title }}</strong>
+                <small>{{ alert.alertType }}</small>
+                <small>Source: {{ alert.sourceModule }} / {{ alert.sourceId }}</small>
+                <small>Created: {{ formatDate(alert.createdAt) }}</small>
+              </div>
+
+              <div>
+                <strong>{{ alert.assetName }}</strong>
+                <small>{{ alert.hostname }}</small>
+                <small>{{ alert.environment }} · {{ alert.cloudProvider }}</small>
+                <small>Region: {{ alert.region }}</small>
+              </div>
+
+              <div>
+                <span
+                  class="badge priority"
+                  [class]="getPriorityClass(alert.priorityLevel)">
+                  {{ alert.priorityLevel }}
+                </span>
+                <small>Severity: {{ alert.severity }}</small>
+                <small>Risk score: {{ alert.riskScore }}</small>
+              </div>
+
+              <div>
+                <span
+                  class="badge"
+                  [class.sent]="alert.notificationSent"
+                  [class.not-sent]="!alert.notificationSent">
+                  {{ alert.notificationSent ? 'Email sent' : 'Not sent' }}
+                </span>
+                <small>Sent at: {{ formatDate(alert.notificationSentAt) }}</small>
+              </div>
+
+              <div>
+                <span
+                  class="badge status"
+                  [class]="getStatusClass(alert.status)">
+                  {{ alert.status }}
+                </span>
+
+                @if (alert.acknowledged) {
+                  <small>By: {{ alert.acknowledgedBy }}</small>
+                  <small>At: {{ formatDate(alert.acknowledgedAt) }}</small>
+                }
+              </div>
+
+              <div>
+                @if (!alert.acknowledged) {
+                  <button
+                    type="button"
+                    class="ack-btn"
+                    (click)="acknowledgeAlert(alert)">
+                    Acknowledge
+                  </button>
+                }
+
+                @if (alert.acknowledged) {
+                  <span class="done-label">Handled</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+</div>

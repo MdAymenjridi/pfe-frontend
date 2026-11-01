@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TopNavbarComponent } from './top-navbar.component';
+import { FailedRulesPageComponent } from './failed-rules-page.component';
 
-describe('TopNavbarComponent', () => {
-  let component: TopNavbarComponent;
-  let fixture: ComponentFixture<TopNavbarComponent>;
+describe('FailedRulesPageComponent', () => {
+  let component: FailedRulesPageComponent;
+  let fixture: ComponentFixture<FailedRulesPageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TopNavbarComponent]
+      imports: [FailedRulesPageComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TopNavbarComponent);
+    fixture = TestBed.createComponent(FailedRulesPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

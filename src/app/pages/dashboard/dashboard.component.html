@@ -1,57 +1,101 @@
 <div class="dashboard-page">
   <header class="dashboard-header">
-  <div>
-    <p class="eyebrow">Frameworks › CIS 1.0.0 Azure Web Architecture</p>
-    <h1>Posture and Compliance</h1>
-    <p class="subtitle">
-      Compliance posture, affected assets, failed requirements and remediation tracking.
-    </p>
-  </div>
+    <div>
+      <p class="eyebrow">
+        Frameworks › {{ getActiveFrameworkLabel() }}
+      </p>
 
-  <div class="status-pill">
-    Cloud provider: Azure · Region: Switzerland North
-  </div>
-</header>
+      <h1>Executive Overview</h1>
 
-<section class="filter-bar">
-  <button class="filter-chip">
-    <span>Cloud provider</span>
-    Azure
-    <b>×</b>
-  </button>
+      <p class="subtitle">
+        Global compliance posture and high-level security indicators.
+      </p>
+    </div>
 
-  <button class="filter-chip">
-    <span>Account name</span>
-    pfe-azure-student-lab
-    <b>×</b>
-  </button>
+    <div class="status-pill">
+      {{ kpis?.totalRequirements ?? 0 }} requirements ·
+      {{ kpis?.totalAssets ?? 0 }} assets ·
+      {{ getActiveFrameworkLabel() }}
+    </div>
+  </header>
 
-  <button class="filter-chip">
-    <span>Region</span>
-    Switzerland North
-    <b>×</b>
-  </button>
+  <section class="scope-filter-panel">
+    <div class="scope-filter-header">
+      <div>
+        <h2>Assessment Scope</h2>
+        <p>
+          Select cloud, account, region and framework. The dashboard reloads from PostgreSQL using this scope.
+        </p>
+      </div>
 
-  <button class="filter-chip">
-    <span>Framework</span>
-    CIS 1.0.0 Azure Web Architecture
-    <b>×</b>
-  </button>
+      <button
+        type="button"
+        class="clear-btn"
+        [disabled]="!postureFilterService.hasActiveFilters()"
+        (click)="clearFilters()">
+        Clear filters
+      </button>
+    </div>
 
-  <button class="filter-chip">
-    <span>Status</span>
-    Passed / Failed / Not assessed
-    <b>×</b>
-  </button>
+    <div class="scope-filter-grid">
+      <label>
+        Cloud provider
+        <select
+          [ngModel]="selectedFilters.cloudProvider || ''"
+          (ngModelChange)="updateFilter('cloudProvider', $event)">
+          <option value="">All cloud providers</option>
 
-  <button class="add-filter-btn">
-    + Add/remove filters
-  </button>
+          @for (provider of scopeOptions?.cloudProviders || []; track provider) {
+            <option [value]="provider">{{ provider }}</option>
+          }
+        </select>
+      </label>
 
-  <button class="clear-btn">
-    Clear all
-  </button>
-</section>
+      <label>
+        Account name
+        <select
+          [ngModel]="selectedFilters.accountName || ''"
+          (ngModelChange)="updateFilter('accountName', $event)">
+          <option value="">All accounts</option>
+
+          @for (account of scopeOptions?.accountNames || []; track account) {
+            <option [value]="account">{{ account }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Region
+        <select
+          [ngModel]="selectedFilters.region || ''"
+          (ngModelChange)="updateFilter('region', $event)">
+          <option value="">All regions</option>
+
+          @for (region of scopeOptions?.regions || []; track region) {
+            <option [value]="region">{{ region }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Framework
+        <select
+          [ngModel]="selectedFilters.frameworkName || ''"
+          (ngModelChange)="updateFilter('frameworkName', $event)">
+          <option value="">All frameworks</option>
+
+          @for (framework of scopeOptions?.frameworks || []; track framework) {
+            <option [value]="framework">{{ framework }}</option>
+          }
+        </select>
+      </label>
+
+      <div class="last-ingestion">
+        <span>Last ingestion</span>
+        <strong>{{ formatDate(scopeOptions?.lastGeneratedAt) }}</strong>
+      </div>
+    </div>
+  </section>
 
   @if (loading) {
     <div class="state-card">Loading dashboard data...</div>
@@ -64,13 +108,34 @@
   @if (!loading && !errorMessage) {
     <app-kpi-cards [kpis]="kpis"></app-kpi-cards>
 
-    <section class="grid-two">
-      <app-section-compliance [sections]="sections"></app-section-compliance>
-      <app-assets-table [assets]="assets"></app-assets-table>
-    </section>
+    <app-ai-security-insights
+      [kpis]="kpis"
+      [assets]="assets"
+      [failedRules]="failedRules">
+    </app-ai-security-insights>
 
-    <app-remediation-actions [actions]="remediations"></app-remediation-actions>
-    
-    <app-failed-rules-table [rules]="failedRules"></app-failed-rules-table>
+    <app-risk-heatmap
+      [assets]="assets"
+      [failedRules]="failedRules">
+    </app-risk-heatmap>
+
+    <section class="overview-grid">
+      <app-section-compliance [sections]="sections"></app-section-compliance>
+
+      <section class="quick-actions panel">
+        <div class="panel-header">
+          <div>
+            <h2>Quick access</h2>
+            <p>Navigate to operational views.</p>
+          </div>
+        </div>
+
+        <div class="quick-links">
+          <a routerLink="/assets">View assets compliance</a>
+          <a routerLink="/remediations">View remediation tracker</a>
+          <a routerLink="/failed-rules">View failed requirements</a>
+        </div>
+      </section>
+    </section>
   }
 </div>

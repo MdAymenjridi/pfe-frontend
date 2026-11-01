@@ -16,3 +16,30 @@ app-root {
   min-height: 100vh;
   background: #071425;
 }
+
+@media print {
+  app-top-navbar,
+  .top-navbar,
+  .report-actions {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: white !important;
+    color: #111827 !important;
+  }
+
+  body {
+    margin: 0 !important;
+  }
+
+  * {
+    box-shadow: none !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+}

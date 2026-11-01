@@ -1,0 +1,47 @@
+<div class="auth-page">
+  <section class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-icon">☁</div>
+      <div>
+        <h1>Cloud Security</h1>
+        <p>Sign in to access the risk and compliance platform.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="login()" class="auth-form">
+      <label>
+        Email
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="admin@pfe.local"
+          required
+        />
+      </label>
+
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          required
+        />
+      </label>
+
+      @if (errorMessage) {
+        <div class="error-message">{{ errorMessage }}</div>
+      }
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Signing in...' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="switch-link">
+    Account access is managed by the platform administrator.
+    </p>
+  </section>
+</div>

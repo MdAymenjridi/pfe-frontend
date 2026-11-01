@@ -1,0 +1,68 @@
+<div class="auth-page">
+  <section class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-icon">☁</div>
+      <div>
+        <h1>Create account</h1>
+        <p>Register a user with a role-based access profile.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="register()" class="auth-form">
+      <label>
+        Full name
+        <input
+          type="text"
+          name="fullName"
+          [(ngModel)]="fullName"
+          placeholder="Aymen Admin"
+          required
+        />
+      </label>
+
+      <label>
+        Email
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="admin@pfe.local"
+          required
+        />
+      </label>
+
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Choose a password"
+          required
+        />
+      </label>
+
+      <label>
+        Role
+        <select name="role" [(ngModel)]="role">
+          <option value="ADMIN">ADMIN</option>
+          <option value="SECURITY_ANALYST">SECURITY_ANALYST</option>
+          <option value="EXECUTIVE_MANAGER">EXECUTIVE_MANAGER</option>
+        </select>
+      </label>
+
+      @if (errorMessage) {
+        <div class="error-message">{{ errorMessage }}</div>
+      }
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Creating account...' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="switch-link">
+      Already have an account?
+      <a routerLink="/login">Sign in</a>
+    </p>
+  </section>
+</div>

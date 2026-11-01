@@ -26,6 +26,68 @@
         <small>{{ rule.priorityLevel }}</small>
       </div>
     </section>
+    
+    <section class="ai-risk-panel">
+  <div class="ai-risk-header">
+    <div>
+      <p class="eyebrow">Machine Learning scoring</p>
+      <h2>AI Contextual Risk Score</h2>
+      <p>
+        Recalculates the risk level using asset context, exposure, environment,
+        severity and remediation status.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="ai-risk-btn"
+      (click)="predictAiRiskScore()"
+      [disabled]="aiRiskLoading">
+      {{ aiRiskLoading ? 'Calculating...' : 'Calculate AI Contextual Score' }}
+    </button>
+  </div>
+
+  @if (aiRiskErrorMessage) {
+    <div class="ai-risk-error">
+      {{ aiRiskErrorMessage }}
+    </div>
+  }
+
+  @if (aiRiskScore) {
+    <div class="ai-risk-result">
+      <div>
+        <span>Base risk score</span>
+        <strong>{{ rule.riskScore }}</strong>
+        <small>{{ rule.priorityLevel }}</small>
+      </div>
+
+      <div class="highlight">
+        <span>AI contextual score</span>
+        <strong>{{ aiRiskScore.predicted_risk_score }}</strong>
+        <small>{{ aiRiskScore.predicted_priority }}</small>
+      </div>
+
+      <div [class]="'delta-card ' + getDeltaClass()">
+        <span>Score adjustment</span>
+        <strong>{{ getDeltaLabel() }}</strong>
+        <small>{{ getPriorityChangeLabel() }}</small>
+      </div>
+    </div>
+
+    <div class="ai-explanation">
+      <div class="explanation-header">
+        <h3>Why this score?</h3>
+        <span>RandomForestRegressor · FastAPI ML service</span>
+      </div>
+
+      <ul>
+        @for (reason of getContextualReasons(); track reason) {
+          <li>{{ reason }}</li>
+        }
+      </ul>
+    </div>
+  }
+</section>
 
     <section class="tabs-layout">
       <aside class="tabs">
@@ -86,13 +148,49 @@
 
         <section id="remediation" class="panel">
           <div class="panel-header">
-            <h2>Remediation steps</h2>
+            <div>
+              <h2>Remediation steps</h2>
+              <p class="panel-subtitle">
+                Static remediation from database and AI-generated technical guidance.
+              </p>
+            </div>
+
             <span class="status">{{ rule.remediationStatus }}</span>
           </div>
 
-          <p class="remediation">
-            {{ rule.remediationSteps }}
-          </p>
+          <div class="remediation-block">
+            <h3>Stored remediation</h3>
+            <p class="remediation">
+              {{ rule.remediationSteps }}
+            </p>
+          </div>
+
+          <div class="ai-remediation-box">
+            <div class="ai-remediation-header">
+              <div>
+                <p class="eyebrow">AI assisted remediation</p>
+                <h3>Generate specific remediation steps</h3>
+              </div>
+
+              <button
+                class="ai-btn"
+                type="button"
+                (click)="generateAiRemediation()"
+                [disabled]="aiLoading">
+                {{ aiLoading ? 'Generating...' : 'Generate AI remediation' }}
+              </button>
+            </div>
+
+            @if (aiErrorMessage) {
+              <div class="ai-error">{{ aiErrorMessage }}</div>
+            }
+
+            @if (aiRemediation) {
+              <div class="ai-output">
+                {{ aiRemediation }}
+              </div>
+            }
+          </div>
         </section>
 
         <section id="asset" class="panel">

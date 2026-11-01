@@ -1,0 +1,248 @@
+.page {
+  min-height: 100vh;
+  background: #071425;
+  color: #e5eefb;
+  padding: 28px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  color: #38bdf8;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  margin: 0 0 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 38px;
+  color: #ffffff;
+}
+
+h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+p {
+  color: #9fb3c8;
+}
+
+.view-switch {
+  display: flex;
+  gap: 10px;
+  background: #0f1d31;
+  border: 1px solid #1f3552;
+  border-radius: 16px;
+  padding: 6px;
+}
+
+.view-switch button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #c8d7e8;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.view-switch button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.view-switch button.active {
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(8, 145, 178, 0.14);
+}
+
+.state-card {
+  background: #0f1d31;
+  border: 1px solid #1f3552;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.error {
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.kpi-row article {
+  background: #0f1d31;
+  border: 1px solid #1f3552;
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.kpi-row span {
+  display: block;
+  color: #9fb3c8;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.kpi-row strong {
+  display: block;
+  color: #ffffff;
+  font-size: 28px;
+}
+
+.panel {
+  background: #0f1d31;
+  border: 1px solid #1f3552;
+  border-radius: 22px;
+  padding: 22px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.panel-header p {
+  margin: 6px 0 0;
+}
+
+.panel-header span {
+  color: #9fb3c8;
+}
+
+.inventory-table {
+  display: grid;
+  gap: 10px;
+}
+
+.table-head,
+.table-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.5fr 1.1fr 1.2fr 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.table-head {
+  color: #7dd3fc;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0 14px;
+}
+
+.table-row {
+  background: #13243a;
+  border: 1px solid #243b5a;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.table-row strong {
+  display: block;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+small {
+  display: block;
+  color: #9fb3c8;
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+.badge {
+  width: fit-content;
+  display: inline-block;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.badge.exposed {
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.badge.neutral {
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.badge.priority {
+  margin-bottom: 8px;
+}
+
+.badge.p1 {
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.16);
+}
+
+.badge.p2 {
+  color: #fed7aa;
+  border-color: rgba(251, 146, 60, 0.45);
+  background: rgba(251, 146, 60, 0.14);
+}
+
+.badge.p3 {
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.badge.p4 {
+  color: #bbf7d0;
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+@media (max-width: 1200px) {
+  .page-header {
+    display: grid;
+  }
+
+  .kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .table-head,
+  .table-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .kpi-row {
+    grid-template-columns: 1fr;
+  }
+
+  .view-switch {
+    display: grid;
+  }
+}

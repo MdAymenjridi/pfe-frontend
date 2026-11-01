@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DashboardComponent } from './dashboard.component';
+import { RiskHeatmapComponent } from './risk-heatmap.component';
 
-describe('DashboardComponent', () => {
-  let component: DashboardComponent;
-  let fixture: ComponentFixture<DashboardComponent>;
+describe('RiskHeatmapComponent', () => {
+  let component: RiskHeatmapComponent;
+  let fixture: ComponentFixture<RiskHeatmapComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DashboardComponent]
+      imports: [RiskHeatmapComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(DashboardComponent);
+    fixture = TestBed.createComponent(RiskHeatmapComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

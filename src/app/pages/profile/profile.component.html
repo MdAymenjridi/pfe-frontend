@@ -1,0 +1,483 @@
+<div class="settings-page">
+  <aside class="settings-sidebar">
+    <div class="sidebar-header">
+      <div class="avatar">
+        {{ authService.getUser()?.fullName?.charAt(0) }}
+      </div>
+
+      <div>
+        <strong>{{ authService.getUser()?.fullName }}</strong>
+        <span>{{ authService.getUser()?.role }}</span>
+      </div>
+    </div>
+
+    <nav class="settings-nav">
+      <button
+        type="button"
+        [class.active]="activeSection === 'profile'"
+        (click)="setSection('profile')">
+        Profile
+      </button>
+
+      @if (authService.canManageUsers()) {
+        <button
+          type="button"
+          [class.active]="activeSection === 'users'"
+          (click)="setSection('users')">
+          Users
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeSection === 'roles'"
+          (click)="setSection('roles')">
+          Roles & Access
+        </button>
+
+        <button
+        type="button"
+        [class.active]="activeSection === 'audit'"
+        (click)="setSection('audit')">
+        Audit Logs
+        </button>
+      }
+
+      <button
+        type="button"
+        [class.active]="activeSection === 'security'"
+        (click)="setSection('security')">
+        Security
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activeSection === 'system'"
+        (click)="setSection('system')">
+        System Status
+      </button>
+    </nav>
+  </aside>
+
+  <main class="settings-content">
+    <header class="settings-header">
+      <p class="eyebrow">Settings</p>
+      <h1>Platform Settings</h1>
+      <p>
+        Manage user profile, access control, authentication and system status.
+      </p>
+    </header>
+
+    @if (activeSection === 'profile') {
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>User Profile</h2>
+            <p>Current authenticated user information.</p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div>
+            <span>Full name</span>
+            <strong>{{ authService.getUser()?.fullName }}</strong>
+          </div>
+
+          <div>
+            <span>Email</span>
+            <strong>{{ authService.getUser()?.email }}</strong>
+          </div>
+
+          <div>
+            <span>Role</span>
+            <strong class="role">{{ authService.getUser()?.role }}</strong>
+          </div>
+
+          <div>
+            <span>Account status</span>
+            <strong class="enabled">Enabled</strong>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (activeSection === 'users' && authService.isAdmin()) {
+        <section class="panel">
+            <div class="panel-header">
+            <div>
+                <h2>Users Management</h2>
+                <p>Admin area for managing platform users.</p>
+            </div>
+
+            <button
+                class="primary-btn"
+                type="button"
+                (click)="showAddUserForm = !showAddUserForm">
+                {{ showAddUserForm ? 'Cancel' : '+ Add user' }}
+            </button>
+            </div>
+
+            @if (showAddUserForm) {
+            <form class="add-user-form" (ngSubmit)="createUser()">
+                <input
+                type="text"
+                name="fullName"
+                placeholder="Full name"
+                [(ngModel)]="newUser.fullName"
+                required
+                />
+
+                <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                [(ngModel)]="newUser.email"
+                required
+                />
+
+                <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                [(ngModel)]="newUser.password"
+                required
+                />
+
+                <select name="role" [(ngModel)]="newUser.role">
+                <option value="ADMIN">ADMIN</option>
+                <option value="SECURITY_ANALYST">SECURITY_ANALYST</option>
+                <option value="EXECUTIVE_MANAGER">EXECUTIVE_MANAGER</option>
+                </select>
+
+                <button type="submit" class="primary-btn">
+                Create user
+                </button>
+            </form>
+            }
+
+            @if (usersErrorMessage) {
+            <div class="empty-note">
+                {{ usersErrorMessage }}
+            </div>
+            }
+
+            @if (usersLoading) {
+            <div class="empty-note">
+                Loading users...
+            </div>
+            }
+
+            @if (!usersLoading) {
+            <div class="users-table">
+                <div class="table-head">
+                <span>User</span>
+                <span>Email</span>
+                <span>Role</span>
+                <span>Status</span>
+                <span>Actions</span>
+                </div>
+
+                @for (user of users; track user.id) {
+                <div class="table-row">
+                    <span>{{ user.fullName }}</span>
+                    <span>{{ user.email }}</span>
+
+                    <span>
+                    <select
+                        class="role-select"
+                        [(ngModel)]="user.role"
+                        (ngModelChange)="updateRole(user, $event)"
+                        name="role-{{ user.id }}"
+                        [disabled]="isCurrentUser(user)">
+
+                        <option value="ADMIN">ADMIN</option>
+                        <option value="SECURITY_ANALYST">SECURITY_ANALYST</option>
+                        <option value="EXECUTIVE_MANAGER">EXECUTIVE_MANAGER</option>
+                        </select>
+                    </span>
+
+                    <span
+                    class="status"
+                    [class.enabled]="user.enabled"
+                    [class.disabled]="!user.enabled">
+                    {{ user.enabled ? 'Enabled' : 'Disabled' }}
+                    </span>
+
+                    <span class="user-actions">
+                        @if (isCurrentUser(user)) {
+                            <span class="self-note">Current admin</span>
+                        } @else {
+                            <button
+                            type="button"
+                            class="small-btn"
+                            (click)="toggleStatus(user)">
+                            {{ user.enabled ? 'Disable' : 'Enable' }}
+                            </button>
+
+                            <button
+                            type="button"
+                            class="small-btn danger"
+                            (click)="deleteUser(user)">
+                            Delete
+                            </button>
+                        }
+                        </span>
+                </div>
+                }
+            </div>
+            }
+        </section>
+        }
+
+    @if (activeSection === 'roles' && authService.isAdmin()) {
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Roles & Access</h2>
+            <p>Role-based access matrix for the platform.</p>
+          </div>
+        </div>
+
+        <div class="access-matrix">
+          <div class="matrix-head">
+            <span>Feature</span>
+            <span>ADMIN</span>
+            <span>SECURITY_ANALYST</span>
+            <span>EXECUTIVE_MANAGER</span>
+          </div>
+
+          <div class="matrix-row">
+            <span>Dashboard</span>
+            <strong>Full</strong>
+            <strong>Full</strong>
+            <strong>Read</strong>
+          </div>
+
+          <div class="matrix-row">
+            <span>Assets</span>
+            <strong>Full</strong>
+            <strong>Full</strong>
+            <strong>Restricted</strong>
+          </div>
+
+          <div class="matrix-row">
+            <span>Failed Requirements</span>
+            <strong>Full</strong>
+            <strong>Full</strong>
+            <strong>Restricted</strong>
+          </div>
+
+          <div class="matrix-row">
+            <span>Remediations</span>
+            <strong>Full</strong>
+            <strong>Full</strong>
+            <strong>Restricted</strong>
+          </div>
+
+          <div class="matrix-row">
+            <span>Executive Report</span>
+            <strong>Full</strong>
+            <strong>Read</strong>
+            <strong>Read</strong>
+          </div>
+
+          <div class="matrix-row">
+            <span>User Management</span>
+            <strong>Full</strong>
+            <strong>No access</strong>
+            <strong>No access</strong>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (activeSection === 'security') {
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Security Configuration</h2>
+            <p>Authentication and data protection overview.</p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div>
+            <span>Authentication</span>
+            <strong>JWT token-based authentication</strong>
+          </div>
+
+          <div>
+            <span>Password storage</span>
+            <strong>BCrypt password hashing</strong>
+          </div>
+
+          <div>
+            <span>User database</span>
+            <strong>Azure PostgreSQL · app_users</strong>
+          </div>
+
+          <div>
+            <span>Session duration</span>
+            <strong>24 hours</strong>
+          </div>
+        </div>
+        <div class="password-panel">
+            <h3>Change Password</h3>
+            <p>Update your account password securely.</p>
+
+            <form class="password-form" (ngSubmit)="changePassword()">
+                <input
+                type="password"
+                name="currentPassword"
+                placeholder="Current password"
+                [(ngModel)]="currentPassword"
+                required
+                />
+
+                <input
+                type="password"
+                name="newPassword"
+                placeholder="New password"
+                [(ngModel)]="newPassword"
+                required
+                />
+
+                <input
+                type="password"
+                name="confirmPassword"
+                placeholder="Confirm new password"
+                [(ngModel)]="confirmPassword"
+                required
+                />
+
+                <button type="submit" class="primary-btn" [disabled]="passwordLoading">
+                {{ passwordLoading ? 'Updating...' : 'Update password' }}
+                </button>
+            </form>
+
+            @if (passwordSuccessMessage) {
+                <div class="success-message">
+                {{ passwordSuccessMessage }}
+                </div>
+            }
+
+            @if (passwordErrorMessage) {
+                <div class="error-message">
+                {{ passwordErrorMessage }}
+                </div>
+            }
+            </div>
+      </section>
+    }
+
+        @if (activeSection === 'system') {
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>System Status</h2>
+            <p>Current technical services used by the platform.</p>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-card online">
+            <span>Spring Boot API</span>
+            <strong>Online</strong>
+            <small>http://localhost:8080</small>
+          </div>
+
+          <div class="status-card online">
+            <span>FastAPI ML Service</span>
+            <strong>Online</strong>
+            <small>http://127.0.0.1:8000</small>
+          </div>
+
+          <div class="status-card online">
+            <span>Azure PostgreSQL</span>
+            <strong>Connected</strong>
+            <small>pfe_risk_db</small>
+          </div>
+
+          <div class="status-card online">
+            <span>AI Remediation API</span>
+            <strong>Available</strong>
+            <small>Groq LLM through Spring Boot</small>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (activeSection === 'audit' && authService.isAdmin()) {
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Audit Logs</h2>
+            <p>Security traceability of sensitive platform actions.</p>
+          </div>
+
+          <button
+            type="button"
+            class="primary-btn"
+            (click)="loadAuditLogs()">
+            Refresh
+          </button>
+        </div>
+
+        @if (auditLoading) {
+          <div class="empty-note">
+            Loading audit logs...
+          </div>
+        }
+
+        @if (auditErrorMessage) {
+          <div class="empty-note">
+            {{ auditErrorMessage }}
+          </div>
+        }
+
+        @if (!auditLoading && auditLogs.length === 0) {
+          <div class="empty-note">
+            No audit logs recorded yet.
+          </div>
+        }
+
+        @if (!auditLoading && auditLogs.length > 0) {
+          <div class="audit-list">
+            @for (log of auditLogs; track log.id) {
+              <article class="audit-card">
+                <div class="audit-top">
+                  <div>
+                    <strong>{{ getActionLabel(log.action) }}</strong>
+                    <span>{{ formatAuditDate(log.createdAt) }}</span>
+                  </div>
+
+                  <span class="audit-role">
+                    {{ log.actorRole }}
+                  </span>
+                </div>
+
+                <p>{{ log.description }}</p>
+
+                <div class="audit-meta">
+                  <span>
+                    Actor:
+                    <strong>{{ log.actorEmail }}</strong>
+                  </span>
+
+                  <span>
+                    Target:
+                    <strong>{{ log.targetEmail || log.targetId || 'N/A' }}</strong>
+                  </span>
+
+                  <span>
+                    Type:
+                    <strong>{{ log.targetType || 'N/A' }}</strong>
+                  </span>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    }
+  </main>
+</div>

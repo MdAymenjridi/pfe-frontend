@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { TopNavbarComponent } from './components/top-navbar/top-navbar.component';
 
 @Component({
@@ -10,5 +10,10 @@ import { TopNavbarComponent } from './components/top-navbar/top-navbar.component
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'frontend';
+  constructor(public router: Router) {}
+
+  isAuthPage(): boolean {
+    return this.router.url.startsWith('/login') ||
+           this.router.url.startsWith('/register');
+  }
 }

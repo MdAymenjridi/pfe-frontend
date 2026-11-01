@@ -1,0 +1,254 @@
+<div class="report-page">
+  <header class="report-header">
+    <div>
+      <p class="eyebrow">Executive visibility</p>
+      <h1>Cloud Security Executive Report</h1>
+      <p>
+        High-level posture summary generated from CrowdStrike-like compliance data,
+        PostgreSQL and Spring Boot APIs.
+      </p>
+    </div>
+
+    <div class="report-actions">
+      <button class="export-btn" (click)="printReport()">
+        Export executive PDF
+      </button>
+
+      <a routerLink="/">Back to overview</a>
+    </div>
+  </header>
+
+  @if (loading) {
+    <div class="state-card">Generating executive report...</div>
+  }
+
+  @if (errorMessage) {
+    <div class="state-card error">{{ errorMessage }}</div>
+  }
+
+  @if (!loading && !errorMessage) {
+    <section class="report-cover">
+      <div>
+        <span>Generated at</span>
+        <strong>{{ generatedAt }}</strong>
+      </div>
+
+      <div>
+        <span>Cloud provider</span>
+        <strong>Azure</strong>
+      </div>
+
+      <div>
+        <span>Framework</span>
+        <strong>CIS 1.0.0 Azure Web Architecture</strong>
+      </div>
+
+      <div>
+        <span>Posture status</span>
+        <strong>{{ postureStatus }}</strong>
+      </div>
+    </section>
+
+    <section class="report-scope panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Report scope</p>
+          <h2>Assessment perimeter</h2>
+        </div>
+      </div>
+
+      <div class="scope-grid">
+        <div>
+          <span>Assets monitored</span>
+          <strong>{{ kpis?.totalAssets ?? 0 }}</strong>
+        </div>
+
+        <div>
+          <span>Total requirements</span>
+          <strong>{{ kpis?.totalRequirements ?? 0 }}</strong>
+        </div>
+
+        <div>
+          <span>Passed requirements</span>
+          <strong>{{ kpis?.passedRequirements ?? 0 }}</strong>
+        </div>
+
+        <div>
+          <span>Data source</span>
+          <strong>CrowdStrike mock export</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-summary">
+      <article>
+        <span>Global compliance posture</span>
+        <strong>{{ kpis?.globalCompliancePosture ?? 0 }}%</strong>
+      </article>
+
+      <article>
+        <span>Failed requirements</span>
+        <strong>{{ kpis?.failedRequirements ?? 0 }}</strong>
+      </article>
+
+      <article>
+        <span>Not assessed</span>
+        <strong>{{ kpis?.notAssessedRequirements ?? 0 }}</strong>
+      </article>
+
+      <article>
+        <span>Average risk score</span>
+        <strong>{{ kpis?.averageRiskScore ?? 0 }}</strong>
+      </article>
+    </section>
+
+    <section class="executive-summary panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">AI-oriented summary</p>
+          <h2>Executive Summary</h2>
+        </div>
+      </div>
+
+      <p>{{ executiveSummary }}</p>
+    </section>
+
+    @if (authService.isExecutiveManager()) {
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Access level</p>
+            <h2>Executive Access View</h2>
+          </div>
+        </div>
+
+        <p>
+          This report is limited to high-level compliance indicators.
+          Technical asset details, failed requirement details and remediation actions
+          are restricted to the security team.
+        </p>
+      </section>
+    }
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Compliance posture by section</h2>
+          <p>High-level compliance distribution across CIS control sections.</p>
+        </div>
+      </div>
+
+      <div class="remediation-table">
+        <div class="table-head">
+          <span>Section</span>
+          <span>Total</span>
+          <span>Passed</span>
+          <span>Failed</span>
+          <span>Posture</span>
+        </div>
+
+        @for (section of sections; track section.sectionName) {
+          <div class="table-row">
+            <span>{{ section.sectionName }}</span>
+            <span>{{ section.totalRequirements }}</span>
+            <span class="badge status">{{ section.passed }}</span>
+            <span class="badge priority">{{ section.failed }}</span>
+            <span class="risk">{{ section.compliancePosture }}%</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    @if (!authService.isExecutiveManager()) {
+      <section class="report-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Top risky assets</h2>
+              <p>Assets ranked by average risk score.</p>
+            </div>
+          </div>
+
+          <div class="asset-list">
+            @for (asset of topRiskyAssets; track asset.assetId) {
+              <div class="asset-row">
+                <div>
+                  <strong>{{ asset.assetName }}</strong>
+                  <small>{{ asset.hostname }} · {{ asset.environment }}</small>
+                </div>
+
+                <div class="score-box">
+                  {{ asset.averageRiskScore }}
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Highest failed requirements</h2>
+              <p>Most critical non-compliant rules.</p>
+            </div>
+          </div>
+
+          <div class="rule-list">
+            @for (rule of topFailedRules; track rule.reportId) {
+              <a class="rule-row" [routerLink]="['/rules', rule.reportId]">
+                <div>
+                  <strong>{{ rule.ruleName }}</strong>
+                  <small>
+                    {{ rule.assetName }} · {{ rule.ruleSeverity }} · {{ rule.priorityLevel }}
+                  </small>
+                </div>
+
+                <span>{{ rule.riskScore }}</span>
+              </a>
+            }
+          </div>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Recommended remediation actions</h2>
+            <p>Prioritized actions to improve the compliance posture.</p>
+          </div>
+        </div>
+
+        <div class="remediation-table">
+          <div class="table-head">
+            <span>Rule</span>
+            <span>Asset</span>
+            <span>Priority</span>
+            <span>Status</span>
+            <span>Risk</span>
+          </div>
+
+          @for (action of topRemediations; track action.reportId) {
+            <div class="table-row">
+              <span>{{ action.ruleName }}</span>
+              <span>{{ action.assetName }}</span>
+              <span class="badge priority">{{ action.priorityLevel }}</span>
+              <span class="badge status">{{ action.remediationStatus }}</span>
+              <span class="risk">{{ action.riskScore }}</span>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  }
+
+  <footer class="report-footer">
+    <div>
+      <strong>Cloud Risk & Compliance Platform</strong>
+      <span>Generated from simulated CrowdStrike posture data</span>
+    </div>
+
+    <div>
+      <span>Confidential - PFE Demo</span>
+    </div>
+  </footer>
+</div>

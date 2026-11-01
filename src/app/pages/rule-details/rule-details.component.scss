@@ -211,3 +211,248 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+
+.panel-subtitle {
+  margin: 6px 0 0;
+  color: #9fb3c8;
+  font-size: 13px;
+}
+
+.remediation-block {
+  background: #13243a;
+  border: 1px solid #243b5a;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.remediation-block h3,
+.ai-remediation-header h3 {
+  margin: 0 0 8px;
+  color: #f8fafc;
+  font-size: 16px;
+}
+
+.ai-remediation-box {
+  background:
+    radial-gradient(circle at top left, rgba(56, 189, 248, 0.14), transparent 30%),
+    #0b1220;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.ai-remediation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.ai-btn {
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(14, 165, 233, 0.15);
+  color: #e0f2fe;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-btn:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.ai-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ai-output {
+  white-space: pre-line;
+  color: #dbeafe;
+  line-height: 1.65;
+  background: rgba(15, 29, 49, 0.85);
+  border: 1px solid #243b5a;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.ai-error {
+  color: #fecaca;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.ai-risk-panel {
+  margin: 18px 0;
+  padding: 20px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.16), transparent 32%),
+    #0f1d31;
+  border: 1px solid rgba(34, 197, 94, 0.28);
+}
+
+.ai-risk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.ai-risk-header h2 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 20px;
+}
+
+.ai-risk-header p {
+  margin: 6px 0 0;
+  color: #9fb3c8;
+}
+
+.ai-risk-btn {
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.15);
+  color: #dcfce7;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ai-risk-btn:hover {
+  border-color: #22c55e;
+  color: #ffffff;
+}
+
+.ai-risk-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ai-risk-result {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.ai-risk-result div {
+  background: rgba(11, 18, 32, 0.8);
+  border: 1px solid #243b5a;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.ai-risk-result div.highlight {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.ai-risk-result span {
+  display: block;
+  color: #9fb3c8;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.ai-risk-result strong {
+  display: block;
+  color: #ffffff;
+  font-size: 28px;
+}
+
+.ai-risk-result small {
+  display: block;
+  margin-top: 4px;
+  color: #86efac;
+}
+
+.ai-risk-error {
+  color: #fecaca;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+@media (max-width: 900px) {
+  .ai-risk-header {
+    flex-direction: column;
+  }
+
+  .ai-risk-result {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ai-explanation {
+  margin-top: 16px;
+  background: rgba(11, 18, 32, 0.8);
+  border: 1px solid #243b5a;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.explanation-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.explanation-header h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 16px;
+}
+
+.explanation-header span {
+  color: #86efac;
+  font-size: 12px;
+}
+
+.ai-explanation ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #dbeafe;
+}
+
+.ai-explanation li {
+  margin-bottom: 7px;
+  line-height: 1.5;
+}
+
+.delta-card.increase {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.delta-card.increase small {
+  color: #fecaca;
+}
+
+.delta-card.decrease {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.delta-card.decrease small {
+  color: #bbf7d0;
+}
+
+.delta-card.same {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.delta-card.same small {
+  color: #bae6fd;
+}

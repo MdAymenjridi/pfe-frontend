@@ -3,53 +3,59 @@
     <div class="brand-icon">☁</div>
     <div>
       <strong>Cloud Security</strong>
-      <span>Mock CrowdStrike Console</span>
+      <span>Risk & Compliance Platform</span>
     </div>
   </div>
 
   <div class="nav-links">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-      Dashboards
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      Dashboard
     </a>
 
-    <a routerLink="/" routerLinkActive="active">
-      Assets
+    @if (authService.canAccessTechnicalPages()) {
+      <a routerLink="/assets" routerLinkActive="active">
+        Assets
+      </a>
+
+      <a routerLink="/failed-rules" routerLinkActive="active">
+        Failed Requirements
+      </a>
+
+      <a routerLink="/remediations" routerLinkActive="active">
+        Remediations
+      </a>
+
+      <a routerLink="/vulnerability-intelligence" routerLinkActive="active">
+        Vulnerability Intelligence
+      </a>
+
+      <a routerLink="/alerts" routerLinkActive="active">
+        Alerts
+      </a>
+    }
+
+    <a routerLink="/reports" routerLinkActive="active">
+      Executive Report
     </a>
 
-    <a routerLink="/" class="active">
-      Posture and Compliance
-    </a>
-
-    <a routerLink="/">
-      ASPM
-    </a>
-
-    <a routerLink="/">
-      Vulnerabilities
-    </a>
-
-    <a routerLink="/">
-      Detections
-    </a>
-
-    <a routerLink="/">
-      Rules and Policies
-    </a>
-
-    <a routerLink="/">
+    <a routerLink="/profile" routerLinkActive="active">
       Settings
     </a>
   </div>
 
-  <div class="right-zone">
-    <div class="search-box">
-      <span>⌕</span>
-      <input type="text" placeholder="Search" />
-    </div>
+  <div class="user-zone">
+    @if (authService.getUser()) {
+      <div class="hello-user">
+        <span>Hello,</span>
+        <strong>{{ authService.getUser()?.fullName }}</strong>
+      </div>
 
-    <button class="icon-btn">🔔</button>
-    <button class="icon-btn">☾</button>
-
-    <div class="avatar">A</div>
+      <button type="button" class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+    }
   </div>
 </nav>

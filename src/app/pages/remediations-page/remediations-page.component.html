@@ -1,0 +1,19 @@
+<div class="page">
+  <header class="page-header">
+    <p class="eyebrow">Cloud Security</p>
+    <h1>Remediation Tracker</h1>
+    <p>Open and in-progress remediation actions prioritized by risk.</p>
+  </header>
+
+  @if (loading) {
+    <div class="state-card">Loading remediation actions...</div>
+  }
+
+  @if (errorMessage) {
+    <div class="state-card error">{{ errorMessage }}</div>
+  }
+
+  @if (!loading && !errorMessage) {
+    <app-remediation-actions [actions]="remediations"></app-remediation-actions>
+  }
+</div>

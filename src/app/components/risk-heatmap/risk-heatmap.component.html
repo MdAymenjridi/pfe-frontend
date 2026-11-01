@@ -1,0 +1,52 @@
+<section class="heatmap-card">
+  <div class="heatmap-header">
+    <div>
+      <p class="eyebrow">Security posture management</p>
+      <h2>Risk Heatmap</h2>
+      <p>
+        Risk distribution by asset and security domain based on failed compliance requirements.
+      </p>
+    </div>
+
+    <div class="legend">
+      <span class="legend-item critical">Critical</span>
+      <span class="legend-item high">High</span>
+      <span class="legend-item medium">Medium</span>
+      <span class="legend-item low">Low</span>
+      <span class="legend-item clean">Clean</span>
+    </div>
+  </div>
+
+  <div class="heatmap-table">
+    <div class="heatmap-row header-row">
+      <div class="asset-col">Asset</div>
+
+      @for (category of categories; track category) {
+        <div class="category-col">{{ category }}</div>
+      }
+    </div>
+
+    @for (row of rows; track row.assetName) {
+      <div class="heatmap-row">
+        <div class="asset-col">
+          <strong>{{ row.assetName }}</strong>
+          <small>
+            {{ row.hostname }} · {{ row.environment }}
+            @if (row.internetExposed) {
+              · Internet exposed
+            }
+          </small>
+        </div>
+
+        @for (cell of row.cells; track cell.category) {
+          <div class="category-col">
+            <div class="risk-cell" [class]="getLevelClass(cell.level)">
+              <strong>{{ cell.level }}</strong>
+              <span>{{ cell.score }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,137 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Cloud Security</p>
+      <h1>Assets Inventory & Compliance</h1>
+      <p>
+        Unified asset view combining compliance posture and vulnerability intelligence.
+      </p>
+    </div>
+
+    <div class="view-switch">
+      <button
+        type="button"
+        [class.active]="activeView === 'inventory'"
+        (click)="setView('inventory')">
+        Security Inventory
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activeView === 'compliance'"
+        (click)="setView('compliance')">
+        Compliance Assets
+      </button>
+    </div>
+  </header>
+
+  @if (loading) {
+    <div class="state-card">Loading assets...</div>
+  }
+
+  @if (errorMessage) {
+    <div class="state-card error">{{ errorMessage }}</div>
+  }
+
+  @if (!loading && !errorMessage) {
+    @if (activeView === 'inventory') {
+      <section class="kpi-row">
+        <article>
+          <span>Total assets</span>
+          <strong>{{ totalAssets }}</strong>
+        </article>
+
+        <article>
+          <span>Total CVEs</span>
+          <strong>{{ totalVulnerabilities }}</strong>
+        </article>
+
+        <article>
+          <span>Assets with critical CVEs</span>
+          <strong>{{ criticalAssets }}</strong>
+        </article>
+
+        <article>
+          <span>Internet-exposed assets</span>
+          <strong>{{ exposedAssets }}</strong>
+        </article>
+
+        <article>
+          <span>P1 assets</span>
+          <strong>{{ p1Assets }}</strong>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Security Asset Inventory</h2>
+            <p>
+              Asset inventory enriched with vulnerability exposure, KEV and EPSS indicators.
+            </p>
+          </div>
+
+          <span>{{ securityInventory.length }} assets</span>
+        </div>
+
+        <div class="inventory-table">
+          <div class="table-head">
+            <span>Asset</span>
+            <span>Context</span>
+            <span>Vulnerabilities</span>
+            <span>Threat exposure</span>
+            <span>Priority</span>
+          </div>
+
+          @for (asset of securityInventory; track asset.assetDbId) {
+            <div class="table-row">
+              <div>
+                <strong>{{ asset.assetExternalId }}</strong>
+                <small>{{ asset.hostname }}</small>
+                <small>{{ asset.assetType }}</small>
+              </div>
+
+              <div>
+                <span class="badge neutral">{{ asset.environment }}</span>
+                <small>Cloud: {{ asset.cloudProvider }}</small>
+                <small>Owner: {{ asset.ownerTeams || 'N/A' }}</small>
+                <small>Earliest due date: {{ asset.earliestDueDate || 'N/A' }}</small>
+              </div>
+
+              <div>
+                <strong>{{ asset.totalVulnerabilities }} CVEs</strong>
+                <small>Open: {{ asset.openVulnerabilities }}</small>
+                <small>Critical: {{ asset.criticalVulnerabilities }}</small>
+                <small>High: {{ asset.highVulnerabilities }}</small>
+              </div>
+
+              <div>
+                <span
+                  class="badge"
+                  [class.exposed]="asset.internetExposed">
+                  {{ asset.internetExposed ? 'Internet exposed' : 'Internal only' }}
+                </span>
+
+                <small>KEV: {{ asset.kevVulnerabilities }}</small>
+                <small>Max CVSS: {{ formatScore(asset.maxCvssScore) }}</small>
+                <small>Max EPSS: {{ formatProbability(asset.maxEpssScore) }}</small>
+              </div>
+
+              <div>
+                <span
+                  class="badge priority"
+                  [class]="getPriorityClass(asset.highestPriority)">
+                  {{ asset.highestPriority }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    @if (activeView === 'compliance') {
+      <app-assets-table [assets]="complianceAssets"></app-assets-table>
+    }
+  }
+</div>

@@ -1,0 +1,19 @@
+<div class="page">
+  <header class="page-header">
+    <p class="eyebrow">Cloud Security</p>
+    <h1>Failed Requirements</h1>
+    <p>Non-compliant rules requiring investigation and remediation.</p>
+  </header>
+
+  @if (loading) {
+    <div class="state-card">Loading failed requirements...</div>
+  }
+
+  @if (errorMessage) {
+    <div class="state-card error">{{ errorMessage }}</div>
+  }
+
+  @if (!loading && !errorMessage) {
+    <app-failed-rules-table [rules]="failedRules"></app-failed-rules-table>
+  }
+</div>

@@ -106,3 +106,41 @@ export interface RuleDetails {
   cveId?: string;
   cvssScore?: string;
 }
+
+export interface AiRiskScoreResponse {
+  predicted_risk_score: number;
+  predicted_priority: string;
+}
+
+export interface AssetSecurityInventory {
+  assetDbId: number;
+  assetExternalId: string;
+  hostname: string;
+  assetType: string;
+  environment: string;
+  cloudProvider: string;
+
+  totalVulnerabilities: number;
+  openVulnerabilities: number;
+  criticalVulnerabilities: number;
+  highVulnerabilities: number;
+  kevVulnerabilities: number;
+
+  internetExposed: boolean;
+  maxCvssScore: number | null;
+  maxEpssScore: number | null;
+
+  highestPriority: string;
+  ownerTeams: string | null;
+  earliestDueDate: string | null;
+}
+
+export interface PostureScope {
+  cloudProviders: string[];
+  accountNames: string[];
+  regions: string[];
+  frameworks: string[];
+  totalRequirements: number;
+  totalAssets: number;
+  lastGeneratedAt: string | null;
+}
